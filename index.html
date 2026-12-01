@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Camisas Psica 2026 · Gestão de Elite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #09090b;
+    --bg-card: rgba(24, 24, 27, 0.85);
+    --ink: #f8fafc;
+    --ink-muted: #a1a1aa;
+    --line: rgba(63, 63, 70, 0.8);
+    
+    --brand: #a78bfa;
+    --brand-grad: linear-gradient(135deg, #a78bfa 0%, #f472b6 100%);
+    --accent: #06b6d4;
+    
+    --ok: #10b981;
+    --warn: #f59e0b;
+    --danger: #ef4444;
+    --radius: 14px;
+    --shadow: 0 4px 20px rgba(0,0,0,.5);
+    --shadow-hover: 0 10px 25px rgba(167, 139, 250, 0.2);
+    
+    --font-body: 'Roboto', sans-serif;
+    --font-title: 'Space Grotesk', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font-body); }
+  body { background: var(--bg); color: var(--ink); padding: 1rem; padding-bottom: 80px; min-height: 100vh; }
+  @media(min-width: 768px) { body { padding-bottom: 2rem; padding: 2rem; } }
+  
+  .app { max-width: 1300px; margin: 0 auto; }
+
+  /* TELA DE LOGIN */
+  #login-screen {
+    position: fixed; inset: 0; background: var(--bg); z-index: 1000;
+    display: flex; align-items: center; justify-content: center; padding: 1rem;
+  }
+  .login-box {
+    background: var(--bg-card); backdrop-filter: blur(20px); padding: 2.5rem; 
+    border-radius: var(--radius); border: 1px solid var(--line); box-shadow: var(--shadow);
+    width: 100%; max-width: 400px; text-align: center;
+  }
+  .login-box h2 { font-family: var(--font-title); font-size: 1.8rem; margin-bottom: 0.5rem; background: var(--brand-grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .login-box p { color: var(--ink-muted); font-size: 0.9rem; margin-bottom: 2rem; }
+  .login-box input { width: 100%; margin-bottom: 1rem; }
+  .login-box button { width: 100%; margin-top: 0.5rem; }
+
+  header.top { 
+    display: flex; justify-content: space-between; align-items: center; 
+    margin-bottom: 2rem; gap: 1rem; flex-wrap: wrap;
+    background: var(--bg-card); backdrop-filter: blur(12px);
+    padding: 1rem 1.5rem; border-radius: var(--radius); border: 1px solid var(--line);
+    box-shadow: var(--shadow); position: sticky; top: 1rem; z-index: 30;
+  }
+  header.top h1 { font-family: var(--font-title); font-size: 1.6rem; font-weight: 800; display: flex; align-items: center; gap: .6rem; letter-spacing: -0.5px; }
+  .badge { background: var(--brand-grad); color: #fff; padding: .25rem .8rem; border-radius: 20px; font-size: .75rem; font-weight: 700; font-family: var(--font-body); }
+  .user-info { display: flex; align-items: center; gap: 1rem; font-size: .85rem; color: var(--ink-muted); }
+  .user-info button { background: transparent; border: 1px solid var(--line); color: var(--ink-muted); padding: .4rem .8rem; border-radius: 6px; cursor: pointer; font-size: .75rem; transition: .2s; }
+  .user-info button:hover { border-color: var(--danger); color: var(--danger); }
+  
+  nav.tabs { display: flex; gap: .5rem; overflow-x: auto; margin-bottom: 1.5rem; padding-bottom: .5rem; scrollbar-width: none; }
+  nav.tabs::-webkit-scrollbar { display: none; }
+  nav.tabs button { 
+    white-space: nowrap; border: 1px solid var(--line); background: var(--bg-card); 
+    padding: .7rem 1.2rem; border-radius: 30px; font-weight: 600; font-size: .85rem; 
+    color: var(--ink-muted); cursor: pointer; transition: .3s; backdrop-filter: blur(8px);
+  }
+  nav.tabs button:hover { color: var(--brand); border-color: var(--brand); transform: translateY(-2px); }
+  nav.tabs button.active { background: var(--brand-grad); color: #fff; border-color: transparent; box-shadow: var(--shadow-hover); }
+
+  .card { background: var(--bg-card); backdrop-filter: blur(12px); border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--shadow); margin-bottom: 1.5rem; border: 1px solid var(--line); }
+  .card h2 { font-family: var(--font-title); font-size: 1.2rem; font-weight: 700; margin-bottom: 1.2rem; display: flex; justify-content: space-between; align-items: center; gap: .5rem; flex-wrap: wrap; }
+
+  .btn { border: none; padding: .65rem 1.2rem; border-radius: 8px; font-weight: 600; font-size: .85rem; cursor: pointer; transition: all .2s; display: inline-flex; align-items: center; justify-content: center; gap: .4rem; font-family: var(--font-body); }
+  .btn:hover { transform: translateY(-2px); filter: brightness(1.1); box-shadow: 0 4px 12px rgba(0,0,0,.1); }
+  .btn:active { transform: translateY(0); }
+  .btn.primary { background: var(--brand-grad); color: #fff; }
+  .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+  .btn.ghost:hover { border-color: var(--brand); color: var(--brand); background: rgba(139, 92, 246, 0.05); }
+  .btn.danger { background: rgba(239, 68, 68, 0.1); color: var(--danger); }
+  .btn.small { padding: .4rem .8rem; font-size: .75rem; border-radius: 6px; }
+  .row-actions { display: flex; gap: .5rem; flex-wrap: wrap; }
+
+  table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+  th { text-align: left; padding: .8rem .5rem; color: var(--ink-muted); font-size: .75rem; text-transform: uppercase; letter-spacing: .5px; border-bottom: 2px solid var(--line); font-weight: 700; }
+  td { padding: .9rem .5rem; border-bottom: 1px solid var(--line); }
+  
+  tbody tr { transition: all .2s; cursor: pointer; border-left: 3px solid transparent; }
+  tbody tr:hover { background: rgba(167, 139, 250, 0.1); border-left-color: var(--brand); }
+  tbody tr:hover .acoes { opacity: 1; }
+  
+  .acoes { opacity: 0; transition: opacity .2s; display: flex; gap: .4rem; }
+  @media (hover: none) { tbody tr .acoes { opacity: 1; } }
+
+  .pill { padding: .3rem .7rem; border-radius: 20px; font-size: .7rem; font-weight: 700; white-space: nowrap; }
+  .s-programado { background: rgba(6, 182, 212, 0.2); color: #22d3ee; }
+  .s-em_producao { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+  .s-recebido { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+  .s-entregue { background: rgba(100, 116, 139, 0.2); color: #94a3b8; }
+
+  .prazo-ok { color: var(--ok); font-weight: 600; }
+  .prazo-warn { color: var(--warn); font-weight: 600; }
+  .prazo-danger { color: var(--danger); font-weight: 600; animation: pulse-danger 2s infinite; }
+  @keyframes pulse-danger { 0% { opacity: 1; } 50% { opacity: 0.6; } 100% { opacity: 1; } }
+
+  .field { display: flex; flex-direction: column; gap: .4rem; }
+  .field label { font-size: .75rem; text-transform: uppercase; letter-spacing: .5px; font-weight: 700; color: var(--ink-muted); }
+  .field input, .field select, .field textarea { padding: .7rem 1rem; border: 1px solid var(--line); border-radius: 8px; font-size: .9rem; transition: .2s; background: var(--bg); color: var(--ink); font-family: var(--font-body); }
+  .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.2); }
+
+  .overlay { position: fixed; inset: 0; background: rgba(0,0,0,.8); opacity: 0; pointer-events: none; transition: .3s; z-index: 50; backdrop-filter: blur(4px); }
+  .overlay.open { opacity: 1; pointer-events: auto; }
+  .painel { position: fixed; top: 0; right: 0; bottom: 0; width: 100%; max-width: 550px; background: var(--bg-card); backdrop-filter: blur(20px); z-index: 60; transform: translateX(100%); transition: .4s cubic-bezier(0.16, 1, 0.3, 1); display: flex; flex-direction: column; box-shadow: -20px 0 50px rgba(0,0,0,.5); border-left: 1px solid var(--line); }
+  .painel.open { transform: translateX(0); }
+  .painel header { padding: 1.5rem; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; background: var(--bg); }
+  .painel .body { padding: 1.5rem; overflow-y: auto; flex: 1; }
+  .painel footer { padding: 1.2rem 1.5rem; border-top: 1px solid var(--line); display: flex; gap: 1rem; justify-content: flex-end; background: var(--bg); }
+
+  .itens-wrap { background: rgba(255,255,255,0.02); border-radius: 10px; padding: 1rem; border: 1px dashed var(--line); }
+  .item-row { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr auto; gap: .5rem; margin-bottom: .6rem; align-items: end; }
+  @media(max-width: 600px) { .item-row { grid-template-columns: 1fr 1fr; } .item-row .qtd { grid-column: span 2; } }
+
+  .kanban-wrapper { display: flex; gap: 1rem; overflow-x: auto; padding-bottom: 1rem; min-height: 65vh; align-items: flex-start; }
+  .col { background: rgba(255,255,255,0.02); border-radius: var(--radius); padding: 1rem; min-width: 300px; width: 300px; display: flex; flex-direction: column; border: 2px solid transparent; transition: all .2s; max-height: 75vh; }
+  .col.drag-over { background: rgba(167, 139, 250, 0.08); border-color: rgba(167, 139, 250, 0.5); border-style: dashed; transform: scale(1.01); }
+  .col-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; padding-bottom: .5rem; border-bottom: 2px solid var(--line); flex-shrink: 0; }
+  .col-header h3 { font-size: .85rem; text-transform: uppercase; letter-spacing: .5px; font-family: var(--font-title); font-weight: 700; color: var(--ink); }
+  .col-header span { background: var(--line); padding: .1rem .5rem; border-radius: 10px; font-size: .7rem; font-weight: 700; color: var(--ink-muted); }
+  .col-body { display: flex; flex-direction: column; gap: .8rem; flex: 1; overflow-y: auto; min-height: 100px; padding-bottom: 1rem; }
+  .col-body::-webkit-scrollbar { width: 6px; }
+  .col-body::-webkit-scrollbar-thumb { background: var(--line); border-radius: 10px; }
+
+  .kcard { background: var(--bg-card); border-radius: 10px; padding: 1rem; font-size: .85rem; box-shadow: 0 2px 8px rgba(0,0,0,.3); cursor: grab; transition: transform .2s, box-shadow .2s, opacity .2s; border-left: 4px solid var(--brand); position: relative; flex-shrink: 0; }
+  .kcard:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,.2); }
+  .kcard:active { cursor: grabbing; }
+  .kcard.dragging { opacity: 0.3; transform: scale(0.95); cursor: grabbing; }
+  
+  .kcard.late { border-left-color: var(--danger); }
+  .kcard.late::before { content: ''; position: absolute; inset: -1px; border: 1px solid var(--danger); border-radius: 10px; opacity: 0.3; animation: pulse-danger 2s infinite; pointer-events: none; }
+
+  .kcard .num { font-weight: 800; font-size: .75rem; color: var(--brand); font-family: var(--font-title); }
+  .kcard .cli { font-weight: 700; margin: .3rem 0; font-size: .9rem; }
+  .kcard .meta { display: flex; justify-content: space-between; font-size: .75rem; color: var(--ink-muted); margin-top: .6rem; padding-top: .6rem; border-top: 1px dashed var(--line); }
+  
+  #toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--brand-grad); color: #fff; padding: 1rem 2rem; border-radius: 30px; font-size: .9rem; font-weight: 600; opacity: 0; transition: .4s cubic-bezier(0.16, 1, 0.3, 1); z-index: 100; pointer-events: none; box-shadow: 0 10px 30px rgba(167, 139, 250, 0.4); }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .mobile-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--bg-card); backdrop-filter: blur(20px); border-top: 1px solid var(--line); display: flex; justify-content: space-around; padding: .6rem; z-index: 40; }
+  @media(min-width: 768px) { .mobile-nav { display: none; } }
+  .mobile-nav button { border: none; background: none; display: flex; flex-direction: column; align-items: center; gap: .2rem; font-size: .65rem; color: var(--ink-muted); cursor: pointer; transition: .2s; font-weight: 600; }
+  .mobile-nav button.active { color: var(--brand); }
+  .mobile-nav .ico { font-size: 1.3rem; }
+  
+  .hide { display: none !important; }
+  .file-input { display: none; }
+  
+  #loading { position: fixed; inset: 0; background: var(--bg); display: flex; align-items: center; justify-content: center; z-index: 999; font-family: var(--font-title); font-size: 1.5rem; color: var(--brand); transition: opacity .5s; }
+</style>
+</head>
+<body>
+
+<div id="loading">Conectando ao servidor...</div>
+
+<!-- TELA DE LOGIN -->
+<div id="login-screen" style="display:none;">
+  <div class="login-box">
+    <h2>PSICA 2026</h2>
+    <p>Acesso restrito à equipe de produção</p>
+    <div class="field" style="text-align:left;">
+      <label>E-mail</label>
+      <input type="email" id="loginEmail" placeholder="seu@email.com">
+    </div>
+    <div class="field" style="text-align:left; margin-top:1rem;">
+      <label>Senha</label>
+      <input type="password" id="loginPass" placeholder="••••••••">
+    </div>
+    <button class="btn primary" id="btnLogin" onclick="fazerLogin()">Entrar no Sistema</button>
+    <div id="loginError" style="color:var(--danger); font-size:.85rem; margin-top:1rem; display:none;"></div>
+  </div>
+</div>
+
+<!-- APLICAÇÃO -->
+<div class="app hide" id="app-screen">
+  <header class="top">
+    <h1>Camisas <span class="badge">PSICA 2026</span></h1>
+    <div class="user-info">
+      <span id="userEmailDisplay">—</span>
+      <button onclick="fazerLogout()">Sair</button>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button data-tab="dashboard" class="active">📊 Dashboard</button>
+    <button data-tab="pedidos">📦 Pedidos</button>
+    <button data-tab="kanban">🗂 Kanban</button>
+    <button data-tab="cadastros">👥 Cadastros</button>
+  </nav>
+
+  <section id="view-dashboard" class="view">
+    <div class="card">
+      <h2>Resumo Operacional</h2>
+      <div class="metrics" id="metrics" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;"></div>
+    </div>
+    <div class="card" style="border-left:4px solid var(--warn)">
+      <h2>⚠️ Alertas Críticos <span id="alertaCount" class="badge" style="background:var(--danger)">0</span></h2>
+      <div id="alertasLista"></div>
+    </div>
+    <div class="card">
+      <h2>Próximos Prazos</h2>
+      <table><thead><tr><th>Nº</th><th>Cliente</th><th>Prazo</th><th>Status</th></tr></thead>
+      <tbody id="proximos"></tbody></table>
+    </div>
+  </section>
+
+  <section id="view-pedidos" class="view hide">
+    <div class="card">
+      <h2>Gestão de Pedidos
+        <span class="row-actions">
+          <button class="btn primary" onclick="abrirPedido()">+ Novo Pedido</button>
+          <button class="btn ghost small" onclick="exportarPedidos('pdf')">📄 PDF</button>
+          <button class="btn ghost small" onclick="exportarPedidos('xlsx')">📊 Excel</button>
+          <button class="btn ghost small" onclick="document.getElementById('fileBackup').click()">⬆️ Restaurar</button>
+          <button class="btn ghost small" onclick="exportarBackup()">⬇️ Backup</button>
+          <input type="file" id="fileBackup" class="file-input" accept=".json" onchange="importarBackup(event)">
+        </span>
+      </h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-bottom:1.5rem;">
+        <div class="field"><label>Buscar</label><input id="fBusca" placeholder="Nº, cliente ou camisa..." oninput="renderPedidos()"></div>
+        <div class="field"><label>Status</label><select id="fStatus" onchange="renderPedidos()"><option value="">Todos</option><option value="programado">Programado</option><option value="em_producao">Em produção</option><option value="recebido">Recebido</option><option value="entregue">Entregue</option></select></div>
+        <div class="field"><label>Fornecedor</label><select id="fForn" onchange="renderPedidos()"></select></div>
+      </div>
+      <div style="overflow-x:auto">
+        <table>
+          <thead><tr><th>Nº</th><th>Cliente</th><th>Camisas / Itens</th><th>Qtd</th><th>Status</th><th>Previsão</th><th>Ações</th></tr></thead>
+          <tbody id="pedidosBody"></tbody>
+        </table>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:1.5rem;font-size:.85rem;color:var(--ink-muted);">
+        <span id="pageInfo"></span>
+        <div style="display:flex;gap:.5rem;align-items:center;">
+          <select id="pageSize" onchange="mudarTamanhoPagina()" style="padding:.4rem;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"><option>10</option><option>25</option><option>50</option></select>
+          <button class="btn ghost small" onclick="mudarPagina(-1)">‹</button>
+          <button class="btn ghost small" onclick="mudarPagina(1)">›</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-kanban" class="view hide">
+    <div style="margin-bottom:1rem;">
+      <h2 style="font-family:var(--font-title);font-size:1.4rem;">Kanban de Produção</h2>
+      <p style="color:var(--ink-muted);font-size:.9rem;">Arraste os cartões para atualizar o status instantaneamente.</p>
+    </div>
+    <div class="kanban-wrapper" id="kanban"></div>
+  </section>
+
+  <section id="view-cadastros" class="view hide">
+    <div class="card">
+      <div style="display:flex;gap:.5rem;margin-bottom:1.5rem;background:var(--bg);padding:.4rem;border-radius:10px;width:fit-content;">
+        <button class="btn" id="tabCli" style="background:var(--bg-card);color:var(--ink);box-shadow:var(--shadow)" onclick="mudarCadastro('clientes')">Clientes</button>
+        <button class="btn" id="tabForn" style="background:transparent;color:var(--ink-muted)" onclick="mudarCadastro('fornecedores')">Fornecedores</button>
+      </div>
+      <h2><span id="cadTitulo">Clientes</span>
+        <span class="row-actions">
+          <button class="btn primary" onclick="abrirCadastro()">+ Novo</button>
+        </span>
+      </h2>
+      <table>
+        <thead id="cadHead"></thead>
+        <tbody id="cadBody"></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<div class="overlay" id="overlay" onclick="fecharPainel()"></div>
+<div class="painel" id="painel">
+  <header>
+    <h2 id="painelTitulo" style="font-family:var(--font-title);font-size:1.2rem">—</h2>
+    <button class="btn ghost small" onclick="fecharPainel()">✕</button>
+  </header>
+  <div class="body" id="painelBody"></div>
+  <footer id="painelFooter"></footer>
+</div>
+
+<div id="toast"></div>
+
+<nav class="mobile-nav">
+  <button data-tab="dashboard" class="active"><span class="ico">📊</span>Dash</button>
+  <button data-tab="pedidos"><span class="ico">📦</span>Pedidos</button>
+  <button data-tab="kanban"><span class="ico">🗂</span>Kanban</button>
+  <button data-tab="cadastros"><span class="ico">👥</span>Cadastros</button>
+</nav>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+<!-- FIREBASE INTEGRATION -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+  import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyD9c_8KzP-4bUGX98GiUj3X9ZtA2uKbI-Q",
+    authDomain: "psica-208c8.firebaseapp.com",
+    projectId: "psica-208c8",
+    storageBucket: "psica-208c8.firebasestorage.app",
+    messagingSenderId: "211443651354",
+    appId: "1:211443651354:web:14320b485e46a7901552a3"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const dbFire = getFirestore(app);
+  const auth = getAuth(app);
+
+  window.dbFire = dbFire;
+  window.firestoreFuncs = { doc, setDoc, onSnapshot };
+  window.authFuncs = { signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut };
+  window.auth = auth;
+
+  // Função de Login
+  window.fazerLogin = async () => {
+    const email = document.getElementById('loginEmail').value;
+    const pass = document.getElementById('loginPass').value;
+    const btn = document.getElementById('btnLogin');
+    const errDiv = document.getElementById('loginError');
+    
+    errDiv.style.display = 'none';
+    btn.textContent = 'Entrando...';
+    btn.disabled = true;
+
+    try {
+      await signInWithEmailAndPassword(auth, email, pass);
+    } catch (error) {
+      // Se o usuário não existir, cria a conta automaticamente (primeiro acesso)
+      if (error.code === 'auth/user-not-found' || error.code === 'auth/invalid-credential') {
+        try {
+          await createUserWithEmailAndPassword(auth, email, pass);
+        } catch (createError) {
+          errDiv.textContent = "Erro ao criar usuário: " + createError.message;
+          errDiv.style.display = 'block';
+          btn.textContent = 'Entrar no Sistema';
+          btn.disabled = false;
+        }
+      } else {
+        errDiv.textContent = "Erro ao entrar: Verifique e-mail e senha.";
+        errDiv.style.display = 'block';
+        btn.textContent = 'Entrar no Sistema';
+        btn.disabled = false;
+      }
+    }
+  };
+
+  // Função de Logout
+  window.fazerLogout = async () => {
+    await signOut(auth);
+  };
+
+  // Monitorar Estado de Autenticação
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      // Logado
+      document.getElementById('login-screen').style.display = 'none';
+      document.getElementById('app-screen').classList.remove('hide');
+      document.getElementById('userEmailDisplay').textContent = user.email;
+      
+      document.getElementById('loading').style.opacity = '0';
+      setTimeout(() => document.getElementById('loading').style.display = 'none', 500);
+
+      if (typeof window.initApp === 'function') window.initApp();
+    } else {
+      // Deslogado
+      document.getElementById('login-screen').style.display = 'flex';
+      document.getElementById('app-screen').classList.add('hide');
+      document.getElementById('loading').style.display = 'none';
+    }
+  });
+</script>
+
+<!-- SYSTEM LOGIC -->
+<script>
+/* =========================================================
+   SEGURANÇA E ESTADO GLOBAL
+   ========================================================= */
+const STORE_KEY = 'psica2026_v3';
+
+function esc(str) {
+  if (str === null || str === undefined) return '';
+  return String(str).replace(/[&<>'"]/g, tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag));
+}
+
+let db = { clientes: [], fornecedores: [], pedidos: [], historico: [] };
+let isCloudMode = true;
+
+const $ = s => document.querySelector(s);
+const hojeISO = () => new Date().toISOString().slice(0,10);
+const dias = (a,b) => Math.round((new Date(a)-new Date(b))/86400000);
+const fmtData = d => d ? new Date(d+'T12:00').toLocaleDateString('pt-BR') : '—';
+const clienteNome = id => (db.clientes.find(c=>c.id===id)||{}).nome || '—';
+const fornNome = id => (db.fornecedores.find(f=>f.id===id)||{}).nome || '—';
+const STATUS = ['programado','em_producao','recebido','entregue'];
+const STATUS_LABEL = {programado:'Programado',em_producao:'Em produção',recebido:'Recebido',entregue:'Entregue'};
+const nextStatus = s => STATUS[STATUS.indexOf(s)+1] || null;
+
+function resumoItens(itens) {
+  if(!itens || itens.length === 0) return '—';
+  return itens.map(i => `${i.quantidade}x ${i.modelo} ${i.cor} ${i.tamanho}`).join(', ');
+}
+
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2500); }
+
+function prazoClasse(data, status){
+  if(status==='entregue') return '';
+  const d = dias(data, hojeISO());
+  if(d < 0) return 'prazo-danger';
+  if(d <= 3) return 'prazo-warn';
+  return 'prazo-ok';
+}
+
+/* =========================================================
+   INICIALIZAÇÃO E SINCRONIZAÇÃO FIREBASE
+   ========================================================= */
+window.initApp = async function() {
+  const { doc, onSnapshot } = window.firestoreFuncs;
+  const mainDocRef = doc(window.dbFire, 'dados', 'main');
+  
+  // Escuta em tempo real
+  onSnapshot(mainDocRef, (docSnap) => {
+    if (docSnap.exists()) {
+      db = docSnap.data();
+      if(!db.pedidos) db.pedidos = [];
+      if(!db.clientes) db.clientes = [];
+      if(!db.fornecedores) db.fornecedores = [];
+      if(!db.historico) db.historico = [];
+    } else {
+      // Inicializa um documento vazio no Firestore se não existir
+      const { setDoc } = window.firestoreFuncs;
+      setDoc(mainDocRef, { clientes: [], fornecedores: [], pedidos: [], historico: [] });
+    }
+    
+    // Atualiza as telas
+    if(!$('#view-dashboard').classList.contains('hide')) renderDashboard();
+    if(!$('#view-pedidos').classList.contains('hide')) renderPedidos();
+    if(!$('#view-kanban').classList.contains('hide')) renderKanban();
+    if(!$('#view-cadastros').classList.contains('hide')) renderCadastros();
+  });
+};
+
+async function save() {
+  if (isCloudMode) {
+    const { doc, setDoc } = window.firestoreFuncs;
+    await setDoc(doc(window.dbFire, 'dados', 'main'), db);
+  } else {
+    localStorage.setItem(STORE_KEY, JSON.stringify(db));
+  }
+}
+
+/* =========================================================
+   NAVEGAÇÃO
+   ========================================================= */
+function mudarTab(tab){
+  document.querySelectorAll('.view').forEach(v=>v.classList.add('hide'));
+  $('#view-'+tab).classList.remove('hide');
+  document.querySelectorAll('#tabs button, .mobile-nav button').forEach(b=>b.classList.toggle('active', b.dataset.tab===tab));
+  if(tab==='dashboard') renderDashboard();
+  if(tab==='pedidos') renderPedidos();
+  if(tab==='kanban') renderKanban();
+  if(tab==='cadastros') renderCadastros();
+}
+document.querySelectorAll('#tabs button, .mobile-nav button').forEach(b=>b.onclick=()=>mudarTab(b.dataset.tab));
+
+/* =========================================================
+   DASHBOARD
+   ========================================================= */
+function calcularAlertas(){
+  const out=[];
+  db.pedidos.forEach(p=>{
+    if(p.status!=='entregue'){
+      const dP = dias(p.prazoPrometidoCliente, hojeISO());
+      if(dP < 0) out.push({tipo:'danger',texto:`Entrega VENCIDA há ${Math.abs(dP)}d · ${p.numero} (${clienteNome(p.clienteId)})`});
+      else if(dP <= 3) out.push({tipo:'warn',texto:`Entrega em ${dP}d · ${p.numero} (${clienteNome(p.clienteId)})`});
+    }
+    if(p.status!=='recebido' && p.status!=='entregue'){
+      const dR = dias(p.previsaoRecebimento, hojeISO());
+      if(dR < 0) out.push({tipo:'danger',texto:`Chegada ATRASADA ${Math.abs(dR)}d · ${p.numero} (${fornNome(p.fornecedorId)})`});
+      else if(dR <= 3) out.push({tipo:'warn',texto:`Chegada em ${dR}d · ${p.numero}`});
+    }
+  });
+  return out;
+}
+
+function renderDashboard(){
+  const alertas = calcularAlertas();
+  $('#alertaCount').textContent = alertas.length;
+  $('#alertasLista').innerHTML = alertas.length
+    ? alertas.map(a=>`<div class="alerta ${a.tipo==='danger'?'danger':''}" style="padding:.8rem; border-radius:8px; background:${a.tipo==='danger'?'rgba(239,68,68,.1)':'rgba(245,158,11,.1)'}; margin-bottom:.5rem; display:flex; justify-content:space-between; font-size:.85rem;"><span>${esc(a.texto)}</span></div>`).join('')
+    : '<div class="empty" style="color:var(--ink-muted)">✅ Nenhum alerta crítico no momento.</div>';
+
+  const ativos = db.pedidos.filter(p=>p.status!=='entregue');
+  const cards = [
+    ['Pedidos Ativos', ativos.length],
+    ['Em Produção', db.pedidos.filter(p=>p.status==='em_producao').length],
+    ['A Receber (Pedidos)', db.pedidos.filter(p=>p.status==='programado'||p.status==='em_producao').length],
+    ['Atrasados', alertas.filter(a=>a.tipo==='danger').length],
+    ['Camisas Ativas (un)', ativos.reduce((s,p)=>s+p.qtdTotal,0)],
+  ];
+  
+  $('#metrics').innerHTML = cards.map(([l,n])=>`<div class="metric" style="background:var(--bg); padding:1rem; border-radius:8px; border:1px solid var(--line);"><div style="font-size:1.8rem; font-weight:800; color:var(--brand); font-family:var(--font-title)">${n}</div><div style="font-size:.75rem; color:var(--ink-muted); text-transform:uppercase; font-weight:700; margin-top:.2rem;">${esc(l)}</div></div>`).join('');
+
+  const prox = db.pedidos.filter(p=>p.status!=='entregue').sort((a,b)=>a.prazoPrometidoCliente.localeCompare(b.prazoPrometidoCliente)).slice(0,6);
+  $('#proximos').innerHTML = prox.length ? prox.map(p=>`<tr onclick="abrirPedido('${p.id}')">
+      <td><b>${esc(p.numero)}</b></td><td>${esc(clienteNome(p.clienteId))}</td>
+      <td class="${prazoClasse(p.prazoPrometidoCliente,p.status)}">${fmtData(p.prazoPrometidoCliente)}</td>
+      <td><span class="pill s-${esc(p.status)}">${STATUS_LABEL[p.status]}</span></td></tr>`).join('')
+    : '<tr><td colspan="4" class="empty">Sem pedidos ativos.</td></tr>';
+}
+
+/* =========================================================
+   PEDIDOS (TABELA E FILTROS)
+   ========================================================= */
+let pagina = 1;
+function pedidosFiltrados(){
+  const q = ($('#fBusca')?.value||'').toLowerCase();
+  const st = $('#fStatus')?.value||'';
+  const fn = $('#fForn')?.value||'';
+  return db.pedidos.filter(p=>{
+    if(st && p.status!==st) return false;
+    if(fn && p.fornecedorId!==fn) return false;
+    const itensStr = (p.itens||[]).map(i=>`${i.modelo} ${i.cor}`).join(' ').toLowerCase();
+    if(q && !(p.numero.toLowerCase().includes(q) || clienteNome(p.clienteId).toLowerCase().includes(q) || itensStr.includes(q))) return false;
+    return true;
+  });
+}
+
+function renderPedidos(){
+  const selForn = $('#fForn');
+  if(selForn && selForn.options.length===0){
+    selForn.innerHTML = '<option value="">Todos</option>'+db.fornecedores.map(f=>`<option value="${esc(f.id)}">${esc(f.nome)}</option>`).join('');
+  }
+  const lista = pedidosFiltrados().sort((a,b)=>b.numero.localeCompare(a.numero));
+  const size = +($('#pageSize')?.value||10);
+  const totalPages = Math.max(1, Math.ceil(lista.length/size));
+  if(pagina > totalPages) pagina = totalPages;
+  const ini = (pagina-1)*size;
+  const page = lista.slice(ini, ini+size);
+
+  $('#pedidosBody').innerHTML = page.length ? page.map(p=>`<tr onclick="if(event.target.closest('.acoes'))return; abrirPedido('${p.id}')">
+      <td><b style="color:var(--brand)">${esc(p.numero)}</b></td>
+      <td>${esc(clienteNome(p.clienteId))}</td>
+      <td style="font-size:.8rem; max-width:250px;">${esc(resumoItens(p.itens))}</td>
+      <td><b>${p.qtdTotal}</b></td>
+      <td><span class="pill s-${esc(p.status)}">${STATUS_LABEL[p.status]}</span></td>
+      <td class="${prazoClasse(p.previsaoRecebimento,p.status==='recebido'||p.status==='entregue'?'entregue':'programado')}">${fmtData(p.previsaoRecebimento)}</td>
+      <td><div class="acoes">
+        <button class="btn ghost small" onclick="abrirPedido('${p.id}')">👁</button>
+        ${nextStatus(p.status)?`<button class="btn primary small" onclick="avancar('${p.id}')">→</button>`:''}
+      </div></td>
+    </tr>`).join('') : '<tr><td colspan="7" class="empty">Nenhum pedido encontrado.</td></tr>';
+
+  $('#pageInfo').textContent = `${lista.length} pedido(s) · página ${pagina}/${totalPages}`;
+}
+function mudarPagina(d){ pagina+=d; renderPedidos(); }
+function mudarTamanhoPagina(){ pagina=1; renderPedidos(); }
+
+/* =========================================================
+   AVANÇO DE STATUS E HISTÓRICO
+   ========================================================= */
+function registrarHistorico(pedidoId, campo, valorAnterior, novoValor) {
+  db.historico.push({
+    pedidoId,
+    campo,
+    valorAnterior,
+    novoValor,
+    dataHora: new Date().toISOString()
+  });
+}
+
+function avancar(id){
+  const p = db.pedidos.find(x=>x.id===id);
+  const ns = nextStatus(p.status);
+  if(!ns) return;
+  
+  registrarHistorico(id, 'status', p.status, ns);
+  p.status = ns;
+  
+  save(); 
+  renderPedidos(); 
+  renderDashboard(); 
+  renderKanban();
+  toast(`Pedido ${p.numero} → ${STATUS_LABEL[ns]}`);
+}
+
+/* =========================================================
+   PAINEL LATERAL (EDIÇÃO/CRIAÇÃO)
+   ========================================================= */
+let editandoId = null;
+let itensTemp = [];
+
+function abrirPainel(titulo, bodyHTML, footerHTML){
+  $('#painelTitulo').textContent = titulo;
+  $('#painelBody').innerHTML = bodyHTML;
+  $('#painelFooter').innerHTML = footerHTML||'';
+  $('#painel').classList.add('open');
+  $('#overlay').classList.add('open');
+}
+function fecharPainel(){ $('#painel').classList.remove('open'); $('#overlay').classList.remove('open'); }
+
+function abrirPedido(id){
+  editandoId = id || null;
+  const p = id ? db.pedidos.find(x=>x.id===id) : null;
+  itensTemp = p ? JSON.parse(JSON.stringify(p.itens || [])) : [{modelo:'',cor:'',tamanho:'M',quantidade:1}];
+
+  const body = `
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;">
+      <div class="field"><label>Número</label><input id="pNumero" value="${p?esc(p.numero):proximoNumero()}" ${p?'disabled':''}></div>
+      <div class="field"><label>Data do pedido</label><input type="date" id="pData" value="${p?p.dataPedido:hojeISO()}"></div>
+    </div>
+    <div class="form-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;">
+      <div class="field"><label>Cliente</label><select id="pCliente">${db.clientes.map(c=>`<option value="${esc(c.id)}" ${p&&p.clienteId===c.id?'selected':''}>${esc(c.nome)}</option>`).join('')}</select></div>
+      <div class="field"><label>Fornecedor</label><select id="pForn">${db.fornecedores.map(f=>`<option value="${esc(f.id)}" ${p&&p.fornecedorId===f.id?'selected':''}>${esc(f.nome)}</option>`).join('')}</select></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem;">
+      <div class="field"><label>Previsão recebimento</label><input type="date" id="pPrev" value="${p?p.previsaoRecebimento:''}"></div>
+      <div class="field"><label>Prazo ao cliente</label><input type="date" id="pPrazo" value="${p?p.prazoPrometidoCliente:''}"></div>
+    </div>
+    
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:.5rem;">
+      <label style="font-size:.75rem;text-transform:uppercase;font-weight:700;color:var(--ink-muted)">Camisas (Itens)</label>
+      <button class="btn ghost small" onclick="addItem()">+ Adicionar</button>
+    </div>
+    
+    <div class="itens-wrap" id="itensWrap"></div>
+    
+    <div class="field" style="margin-top:1.5rem"><label>Observações / Avaria / Ocorrência</label><textarea id="pObs" rows="3" placeholder="Relate aqui se houve algum defeito...">${p?esc(p.obs):''}</textarea></div>
+    ${p?renderTimeline(p):''}
+  `;
+  
+  let footer = `<button class="btn ghost" onclick="fecharPainel()">Cancelar</button>`;
+  if(p && nextStatus(p.status)) {
+    footer += `<button class="btn danger" onclick="avancar('${p.id}')">→ Marcar como ${STATUS_LABEL[nextStatus(p.status)]}</button>`;
+  }
+  footer += `<button class="btn primary" onclick="salvarPedido()">${p?'Salvar Alterações':'Criar Pedido'}</button>`;
+  
+  abrirPainel(p?`Editar ${p.numero}`:'Novo Pedido', body, footer);
+  renderItens();
+}
+
+function renderTimeline(p){
+  const h = db.historico.filter(x=>x.pedidoId===p.id).sort((a,b)=>b.dataHora.localeCompare(a.dataHora));
+  return `<div style="margin-top:2rem; padding-top:1rem; border-top:1px solid var(--line);"><label style="font-size:.75rem;text-transform:uppercase;font-weight:700;color:var(--ink-muted)">Histórico de Ações</label>
+    <div style="font-size:.85rem;color:var(--ink-muted);margin-top:.5rem;line-height:1.6">${h.length?h.map(x=>`<div style="margin-bottom:.4rem">• <b>${esc(x.campo || 'Ação')}:</b> ${esc(x.valorAnterior||'—')} → ${esc(x.novoValor||'—')} <span style="font-size:.75rem; opacity:0.8">(${new Date(x.dataHora).toLocaleString('pt-BR')})</span></div>`).join(''):'Nenhuma alteração registrada.'}</div></div>`;
+}
+
+function renderItens(){
+  $('#itensWrap').innerHTML = itensTemp.map((it,i)=>`
+    <div class="item-row">
+      <div class="field">
+        <input placeholder="Modelo (ex: Tecnshow)" value="${esc(it.modelo)}" oninput="itensTemp[${i}].modelo=this.value" style="padding:.5rem; font-size:.8rem;">
+      </div>
+      <div class="field">
+        <input placeholder="Cor" value="${esc(it.cor)}" oninput="itensTemp[${i}].cor=this.value" style="padding:.5rem; font-size:.8rem;">
+      </div>
+      <div class="field">
+        <select onchange="itensTemp[${i}].tamanho=this.value" style="padding:.5rem; font-size:.8rem;">
+          ${['P','M','G','GG','XG'].map(t=>`<option ${it.tamanho===t?'selected':''}>${t}</option>`).join('')}
+        </select>
+      </div>
+      <div class="field">
+        <input class="qtd" type="number" min="1" placeholder="Qtd" value="${it.quantidade}" oninput="itensTemp[${i}].quantidade=+this.value" style="padding:.5rem; font-size:.8rem;">
+      </div>
+      <button class="btn danger small" onclick="itensTemp.splice(${i},1);renderItens()" style="padding:.6rem;">✕</button>
+    </div>`).join('');
+}
+function addItem(){ itensTemp.push({modelo:'',cor:'',tamanho:'M',quantidade:1}); renderItens(); }
+function proximoNumero(){
+  const ano = new Date().getFullYear();
+  const nums = db.pedidos.map(p=>+p.numero.split('-').pop()).filter(n=>!isNaN(n));
+  const next = (nums.length?Math.max(...nums):0)+1;
+  return `PSICA-${ano}-${String(next).padStart(3,'0')}`;
+}
+
+function salvarPedido(){
+  const clienteId = $('#pCliente').value;
+  const fornecedorId = $('#pForn').value;
+  
+  if(!clienteId || !db.clientes.find(c=>c.id===clienteId)) return toast('Erro: Cliente inválido.');
+  if(!fornecedorId || !db.fornecedores.find(f=>f.id===fornecedorId)) return toast('Erro: Fornecedor inválido.');
+  if(itensTemp.length === 0) return toast('Erro: Adicione pelo menos um item.');
+  if(itensTemp.some(i => !i.modelo || !i.cor || !i.quantidade || i.quantidade <= 0)) return toast('Erro: Preencha modelo, cor e quantidade maior que zero.');
+
+  const qtdTotal = itensTemp.reduce((s,i)=>s+(+i.quantidade||0),0);
+  const novoPedido = {
+    numero: $('#pNumero').value,
+    clienteId,
+    fornecedorId,
+    dataPedido: $('#pData').value,
+    previsaoRecebimento: $('#pPrev').value,
+    prazoPrometidoCliente: $('#pPrazo').value,
+    obs: $('#pObs').value,
+    itens: itensTemp,
+    qtdTotal
+  };
+
+  if(editandoId){
+    const p = db.pedidos.find(x=>x.id===editandoId);
+    if(p.qtdTotal !== qtdTotal) registrarHistorico(p.id, 'Qtd Total', p.qtdTotal, qtdTotal);
+    if(p.previsaoRecebimento !== novoPedido.previsaoRecebimento) registrarHistorico(p.id, 'Previsão', p.previsaoRecebimento, novoPedido.previsaoRecebimento);
+    
+    Object.assign(p, novoPedido);
+  } else {
+    db.pedidos.push({id:'p'+Date.now(), status:'programado', ...novoPedido});
+  }
+  
+  save(); fecharPainel(); renderPedidos(); renderDashboard(); renderKanban();
+  toast('Pedido salvo com sucesso.');
+}
+
+/* =========================================================
+   CADASTROS
+   ========================================================= */
+let cadTab = 'clientes';
+function mudarCadastro(tab){
+  cadTab = tab;
+  if(tab === 'clientes') {
+    $('#tabCli').style.background = 'var(--bg-card)'; $('#tabCli').style.color = 'var(--ink)'; $('#tabCli').style.boxShadow = 'var(--shadow)';
+    $('#tabForn').style.background = 'transparent'; $('#tabForn').style.color = 'var(--ink-muted)'; $('#tabForn').style.boxShadow = 'none';
+  } else {
+    $('#tabForn').style.background = 'var(--bg-card)'; $('#tabForn').style.color = 'var(--ink)'; $('#tabForn').style.boxShadow = 'var(--shadow)';
+    $('#tabCli').style.background = 'transparent'; $('#tabCli').style.color = 'var(--ink-muted)'; $('#tabCli').style.boxShadow = 'none';
+  }
+  renderCadastros();
+}
+function renderCadastros(){
+  $('#cadTitulo').textContent = cadTab==='clientes'?'Clientes':'Fornecedores';
+  const cols = cadTab==='clientes' ? ['Nome','Contato','Documento'] : ['Nome','Contato','Prazo médio (dias)'];
+  $('#cadHead').innerHTML = '<tr>'+cols.map(c=>`<th>${esc(c)}</th>`).join('')+'<th>Ações</th></tr>';
+  const lista = db[cadTab];
+  $('#cadBody').innerHTML = lista.length ? lista.map(item=>{
+    const cells = cadTab==='clientes' ? [item.nome, item.contato, item.documento] : [item.nome, item.contato, item.prazoMedioProducao];
+    return `<tr onclick="if(event.target.closest('.acoes'))return; abrirCadastro('${esc(item.id)}')">
+      ${cells.map(c=>`<td>${esc(c||'—')}</td>`).join('')}
+      <td><div class="acoes"><button class="btn ghost small" onclick="abrirCadastro('${esc(item.id)}')">✏️ Editar</button></div></td>
+    </tr>`;
+  }).join('') : '<tr><td colspan="4" class="empty">Nenhum registro.</td></tr>';
+}
+let cadEditId = null;
+function abrirCadastro(id){
+  cadEditId = id || null;
+  const item = id ? db[cadTab].find(x=>x.id===id) : null;
+  const body = cadTab==='clientes'
+    ? `<div class="field"><label>Nome</label><input id="cNome" value="${item?esc(item.nome):''}"></div>
+       <div class="field" style="margin-top:1rem"><label>Contato</label><input id="cContato" value="${item?esc(item.contato):''}"></div>
+       <div class="field" style="margin-top:1rem"><label>Documento</label><input id="cDoc" value="${item?esc(item.documento):''}"></div>`
+    : `<div class="field"><label>Nome</label><input id="cNome" value="${item?esc(item.nome):''}"></div>
+       <div class="field" style="margin-top:1rem"><label>Contato</label><input id="cContato" value="${item?esc(item.contato):''}"></div>
+       <div class="field" style="margin-top:1rem"><label>Prazo médio (dias)</label><input type="number" id="cPrazo" value="${item?item.prazoMedioProducao:''}"></div>`;
+  const footer = `<button class="btn ghost" onclick="fecharPainel()">Cancelar</button>
+    <button class="btn primary" onclick="salvarCadastro()">Salvar</button>`;
+  abrirPainel(item?`Editar ${cadTab.slice(0,-1)}`:`Novo ${cadTab.slice(0,-1)}`, body, footer);
+}
+function salvarCadastro(){
+  const nome = $('#cNome').value.trim();
+  if(!nome){ toast('Informe o nome.'); return; }
+  const data = cadTab==='clientes'
+    ? {nome, contato:$('#cContato').value, documento:$('#cDoc').value}
+    : {nome, contato:$('#cContato').value, prazoMedioProducao:+$('#cPrazo').value||0};
+  if(cadEditId) Object.assign(db[cadTab].find(x=>x.id===cadEditId), data);
+  else db[cadTab].push({id:cadTab[0]+Date.now(), ...data});
+  save(); fecharPainel(); renderCadastros();
+  toast('Cadastro salvo.');
+}
+
+/* =========================================================
+   KANBAN
+   ========================================================= */
+function renderKanban(){
+  const cols = STATUS.map(s=>{
+    const items = db.pedidos.filter(p=>p.status===s);
+    return `<div class="col" data-status="${esc(s)}" ondragover="dragOver(event)" ondragleave="dragLeave(event)" ondrop="drop(event)">
+      <div class="col-header">
+        <h3>${STATUS_LABEL[s]}</h3>
+        <span>${items.length}</span>
+      </div>
+      <div class="col-body">
+        ${items.map(p=>{
+          const isLate = dias(p.prazoPrometidoCliente, hojeISO()) < 0 && s !== 'entregue';
+          return `<div class="kcard ${isLate?'late':''}" draggable="true" ondragstart="dragStart(event,'${p.id}')" ondragend="dragEnd(event)" onclick="if(event.target.closest('button'))return; abrirPedido('${p.id}')">
+            <div class="num">${esc(p.numero)}</div>
+            <div class="cli">${esc(clienteNome(p.clienteId))}</div>
+            <div style="font-size:.75rem; color:var(--ink-muted); margin-bottom:.5rem;">${esc(resumoItens(p.itens))}</div>
+            <div class="meta"><span>${p.qtdTotal} un.</span><span class="${prazoClasse(p.prazoPrometidoCliente,p.status)}">${fmtData(p.prazoPrometidoCliente)}</span></div>
+            ${nextStatus(s)?`<button class="btn ghost small" style="margin-top:.8rem;width:100%;justify-content:center" onclick="avancar('${p.id}')">→ ${STATUS_LABEL[nextStatus(s)]}</button>`:''}
+          </div>`;
+        }).join('')}
+      </div>
+    </div>`;
+  }).join('');
+  $('#kanban').innerHTML = cols;
+}
+
+let dragId = null;
+function dragStart(e,id){ dragId=id; e.currentTarget.classList.add('dragging'); }
+function dragEnd(e){ e.currentTarget.classList.remove('dragging'); }
+function dragOver(e){ e.preventDefault(); e.currentTarget.classList.add('drag-over'); }
+function dragLeave(e){ e.currentTarget.classList.remove('drag-over'); }
+
+function drop(e){
+  e.preventDefault();
+  e.currentTarget.classList.remove('drag-over');
+  
+  const novoStatus = e.currentTarget.getAttribute('data-status');
+  if(!dragId || !novoStatus) return;
+  
+  const p = db.pedidos.find(x=>x.id===dragId);
+  if(p && p.status !== novoStatus){
+    registrarHistorico(p.id, 'status', p.status, novoStatus);
+    p.status = novoStatus; 
+    save();
+    toast(`${p.numero} movido para ${STATUS_LABEL[novoStatus]}`);
+  }
+  
+  setTimeout(() => {
+    dragId = null; 
+    renderKanban(); 
+    renderDashboard(); 
+    renderPedidos();
+  }, 50);
+}
+
+/* =========================================================
+   EXPORTAÇÃO E BACKUP
+   ========================================================= */
+function exportarPedidos(tipo){
+  const lista = pedidosFiltrados();
+  const rows = lista.map(p=>({
+    'Número':p.numero,'Cliente':clienteNome(p.clienteId),'Fornecedor':fornNome(p.fornecedorId),
+    'Camisas':resumoItens(p.itens),'Qtd Total':p.qtdTotal,'Status':STATUS_LABEL[p.status],
+    'Previsão recebimento':fmtData(p.previsaoRecebimento),'Prazo cliente':fmtData(p.prazoPrometidoCliente)
+  }));
+  if(tipo==='xlsx'){
+    const ws = XLSX.utils.json_to_sheet(rows);
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, 'Pedidos');
+    XLSX.writeFile(wb, 'pedidos-psica-2026.xlsx');
+  } else {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+    doc.setFontSize(14); doc.text('Pedidos · Camisas Psica 2026', 14, 18);
+    doc.autoTable({
+      startY: 24,
+      head: [Object.keys(rows[0]||{Número:'',Cliente:'',Fornecedor:'',Camisas:'',Qtd:'',Status:'',Previsão:'',Prazo:''})],
+      body: rows.map(r=>Object.values(r)),
+      styles:{fontSize:8}
+    });
+    doc.save('pedidos-psica-2026.pdf');
+  }
+  toast(`Exportado (${rows.length} pedidos).`);
+}
+
+function exportarBackup() {
+  const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(db));
+  const downloadAnchorNode = document.createElement('a');
+  downloadAnchorNode.setAttribute("href", dataStr);
+  downloadAnchorNode.setAttribute("download", "backup_psica2026.json");
+  document.body.appendChild(downloadAnchorNode);
+  downloadAnchorNode.click();
+  downloadAnchorNode.remove();
+  toast('Backup exportado com sucesso.');
+}
+
+function importarBackup(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const importedDb = JSON.parse(e.target.result);
+      if (!importedDb.pedidos || !importedDb.clientes || !importedDb.fornecedores) {
+        throw new Error("Formato inválido.");
+      }
+      if(confirm("Atenção: Isso substituirá todos os dados atuais pelo backup. Deseja continuar?")) {
+        db = importedDb;
+        save();
+        renderDashboard(); renderPedidos(); renderKanban(); renderCadastros();
+        toast('Backup restaurado com sucesso!');
+      }
+    } catch (err) {
+      toast('Erro: Arquivo inválido ou corrompido.');
+    }
+    event.target.value = ''; 
+  };
+  reader.readAsText(file);
+}
+
+</script>
+</body>
+</html>
